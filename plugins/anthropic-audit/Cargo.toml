@@ -1,0 +1,13 @@
+[package]
+name = "anthropic_audit"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/libanthropic_audit.rs"
+
+[dependencies]
+falco_plugin = "0.4"
+serde_json = "1.0"
+ureq = { version = "3", features = ["json"] }

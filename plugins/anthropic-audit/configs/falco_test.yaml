@@ -1,0 +1,40 @@
+# Falco configuration for testing the anthropic-audit plugin against the mock server.
+#
+# Prerequisites:
+#   1. Start the mock server:
+#        python3 plugins/anthropic-audit/configs/mock_server.py --port 8080
+#
+#   2. Build the plugin:
+#        cd plugins/anthropic-audit && make debug
+#
+#   3. Run Falco with this config:
+#        falco -c plugins/anthropic-audit/configs/falco_test.yaml \
+#              -r plugins/anthropic-audit/rules/anthropic_audit_rules.yaml
+
+plugins:
+  - name: anthropic_audit
+    library_path: plugins/anthropic-audit/libanthropic_audit.so
+    init_config: |
+      {
+        "apiKey": "test-key",
+        "apiUrl": "http://127.0.0.1:8080",
+        "pollIntervalSecs": 5,
+        "batchLimit": 5
+      }
+    open_params: '{}'
+
+load_plugins: [anthropic_audit]
+
+# Reduce noise during testing — only show WARNING and above.
+# Set to "debug" to see all events including INFORMATIONAL.
+log_level: info
+log_stderr: true
+
+stdout_output:
+  enabled: true
+
+# Optional: write alerts to a file for review
+# file_output:
+#   enabled: true
+#   keep_alive: false
+#   filename: /tmp/anthropic_audit_test.log
